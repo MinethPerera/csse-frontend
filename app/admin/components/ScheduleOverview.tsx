@@ -212,7 +212,7 @@ export default function ScheduleOverview({ userId }: ScheduleOverviewProps) {
         <div className="flex items-center space-x-4">
           <button
             onClick={() => navigateMonth('prev')}
-            className="p-2 hover:bg-gray-100 rounded-lg text-gray-700 hover:text-gray-900"
+            className="p-2 hover:bg-green-100 rounded-lg text-gray-700 hover:text-gray-900"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -221,7 +221,7 @@ export default function ScheduleOverview({ userId }: ScheduleOverviewProps) {
           
           <button
             onClick={goToToday}
-            className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
+            className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600"
           >
             Today
           </button>
@@ -232,7 +232,7 @@ export default function ScheduleOverview({ userId }: ScheduleOverviewProps) {
           
           <button
             onClick={() => navigateMonth('next')}
-            className="p-2 hover:bg-gray-100 rounded-lg text-gray-700 hover:text-gray-900"
+            className="p-2 hover:bg-green-100 rounded-lg text-gray-700 hover:text-gray-900"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -243,14 +243,14 @@ export default function ScheduleOverview({ userId }: ScheduleOverviewProps) {
         <div className="flex items-center space-x-4">
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
+            className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600"
           >
             Add Schedule
           </button>
           <button 
             onClick={handleExport}
             disabled={schedules.length === 0}
-            className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Export
           </button>
@@ -262,7 +262,7 @@ export default function ScheduleOverview({ userId }: ScheduleOverviewProps) {
                 onClick={() => setViewMode(mode)}
                 className={`px-3 py-2 rounded-lg text-sm font-medium capitalize ${
                   viewMode === mode
-                    ? 'bg-yellow-500 text-white'
+                    ? 'bg-green-500 text-white'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -288,7 +288,7 @@ export default function ScheduleOverview({ userId }: ScheduleOverviewProps) {
               key={index}
               className={`p-3 min-h-[100px] border border-gray-200 ${
                 !day.isCurrentMonth ? 'bg-gray-50 text-gray-400' : 'bg-white text-gray-900'
-              } ${day.isToday ? 'bg-yellow-100 text-gray-900' : ''}`}
+              } ${day.isToday ? 'bg-green-100 text-gray-900' : ''}`}
             >
               <div className="text-sm font-medium mb-1">{day.date}</div>
               {day.isCurrentMonth && daySchedules.length > 0 && (

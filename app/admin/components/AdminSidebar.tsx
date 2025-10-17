@@ -52,8 +52,11 @@ export default function AdminSidebar({ activeTab, onTabChange }: AdminSidebarPro
   ];
 
   return (
-    <aside className="w-64 bg-green-50 min-h-screen">
+    <aside className="w-64 bg-green-600 min-h-screen">
       <nav className="p-4">
+        <div className="mb-6">
+          <h2 className="text-white text-lg font-bold">Admin Portal</h2>
+        </div>
         <ul className="space-y-2">
           {menuItems.map((item) => (
             <li key={item.id}>
@@ -61,8 +64,8 @@ export default function AdminSidebar({ activeTab, onTabChange }: AdminSidebarPro
                 onClick={() => onTabChange(item.id)}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${
                   activeTab === item.id
-                    ? 'bg-green-600 text-white'
-                    : 'text-gray-700 hover:bg-green-100'
+                    ? 'bg-yellow-400 text-gray-900'
+                    : 'text-green-100 hover:bg-green-500'
                 }`}
               >
                 {item.icon}

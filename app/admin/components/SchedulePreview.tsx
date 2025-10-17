@@ -31,6 +31,7 @@ export default function SchedulePreview() {
     shiftType: '',
     startTime: '',
     endTime: '',
+    status: '',
     notes: ''
   });
 
@@ -90,6 +91,7 @@ export default function SchedulePreview() {
         shiftType: selectedSchedule.shiftType,
         startTime: selectedSchedule.startTime,
         endTime: selectedSchedule.endTime,
+        status: selectedSchedule.status,
         notes: selectedSchedule.notes || ''
       });
     }
@@ -126,6 +128,7 @@ export default function SchedulePreview() {
       shiftType: '',
       startTime: '',
       endTime: '',
+      status: '',
       notes: ''
     });
   };
@@ -168,7 +171,7 @@ export default function SchedulePreview() {
           <button 
             onClick={handleEdit}
             disabled={!selectedSchedule}
-            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Edit
           </button>
@@ -224,8 +227,11 @@ export default function SchedulePreview() {
                   <span className={`inline-block px-2 py-1 text-xs rounded-full ${
                     schedule.status === 'Scheduled' ? 'bg-yellow-100 text-yellow-800' :
                     schedule.status === 'Confirmed' ? 'bg-green-100 text-green-800' :
+                    schedule.status === 'In Progress' ? 'bg-blue-100 text-blue-800' :
+                    schedule.status === 'Completed' ? 'bg-gray-100 text-gray-800' :
                     schedule.status === 'Cancelled' ? 'bg-red-100 text-red-800' :
-                    'bg-blue-100 text-blue-800'
+                    schedule.status === 'No Show' ? 'bg-orange-100 text-orange-800' :
+                    'bg-gray-100 text-gray-800'
                   }`}>
                     {schedule.status}
                   </span>
@@ -285,6 +291,35 @@ export default function SchedulePreview() {
                 </select>
               ) : (
                 <span className="ml-2 text-gray-600">{selectedSchedule.shiftType}</span>
+              )}
+            </div>
+            <div>
+              <span className="font-medium text-gray-700">Status:</span>
+              {isEditing ? (
+                <select
+                  value={editData.status}
+                  onChange={(e) => handleInputChange('status', e.target.value)}
+                  className="ml-2 px-2 py-1 border border-gray-300 rounded text-gray-900"
+                >
+                  <option value="Scheduled">Scheduled</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                  <option value="No Show">No Show</option>
+                </select>
+              ) : (
+                <span className={`ml-2 inline-block px-2 py-1 text-xs rounded-full ${
+                  selectedSchedule.status === 'Scheduled' ? 'bg-yellow-100 text-yellow-800' :
+                  selectedSchedule.status === 'Confirmed' ? 'bg-green-100 text-green-800' :
+                  selectedSchedule.status === 'In Progress' ? 'bg-blue-100 text-blue-800' :
+                  selectedSchedule.status === 'Completed' ? 'bg-gray-100 text-gray-800' :
+                  selectedSchedule.status === 'Cancelled' ? 'bg-red-100 text-red-800' :
+                  selectedSchedule.status === 'No Show' ? 'bg-orange-100 text-orange-800' :
+                  'bg-gray-100 text-gray-800'
+                }`}>
+                  {selectedSchedule.status}
+                </span>
               )}
             </div>
             <div>

@@ -45,7 +45,7 @@ export default function StaffAssignment({ userId }: StaffAssignmentProps) {
         getAllDepartments()
       ]);
       setStaff(staffResponse.data || []);
-      setDepartments(departmentsResponse.data || []);
+      setDepartments(departmentsResponse.data.departments || []);
     } catch (error) {
       console.error('Error fetching data:', error);
       setStaff([]);
@@ -137,7 +137,7 @@ export default function StaffAssignment({ userId }: StaffAssignmentProps) {
                 
                 <button
                   onClick={() => handleAssign(member._id)}
-                  className="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition-colors"
+                  className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
                 >
                   Assign
                 </button>

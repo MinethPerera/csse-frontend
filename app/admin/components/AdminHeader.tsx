@@ -22,10 +22,10 @@ export default function AdminHeader({ user, onLogout }: AdminHeaderProps) {
           {/* Logo and Navigation */}
           <div className="flex items-center space-x-8">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-lg">M</span>
               </div>
-              <span className="text-2xl font-bold text-green-600">MediCare</span>
+              <span className="text-2xl font-bold text-green-600">MediCure</span>
             </div>
             
             <nav className="hidden md:flex space-x-6">

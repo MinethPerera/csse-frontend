@@ -44,6 +44,7 @@ export default function ScheduleAssignmentModal({
     notes: ''
   });
   const [availableStaff, setAvailableStaff] = useState<Staff[]>([]);
+  const [allStaff, setAllStaff] = useState<Staff[]>([]);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -62,10 +63,17 @@ export default function ScheduleAssignmentModal({
     }
   }, [isOpen, formData.shiftDate, formData.startTime, formData.endTime, formData.departmentId]);
 
+  // Filter staff when allStaff data changes and department is selected
+  useEffect(() => {
+    if (allStaff.length > 0 && formData.departmentId) {
+      filterStaffByDepartment(formData.departmentId);
+    }
+  }, [allStaff, formData.departmentId]);
+
   const fetchDepartments = async () => {
     try {
       const response = await getAllDepartments();
-      setDepartments(response.data || []);
+      setDepartments(response.data.departments || []);
     } catch (error) {
       console.error('Error fetching departments:', error);
       setDepartments([]);
@@ -75,11 +83,26 @@ export default function ScheduleAssignmentModal({
   const fetchAllStaff = async () => {
     try {
       const response = await getAllStaff();
+      setAllStaff(response.data || []);
+      // Initially show all staff, will be filtered by department selection
       setAvailableStaff(response.data || []);
     } catch (error) {
       console.error('Error fetching staff:', error);
+      setAllStaff([]);
       setAvailableStaff([]);
     }
+  };
+
+  const filterStaffByDepartment = (departmentId: string) => {
+    if (!departmentId) {
+      setAvailableStaff(allStaff);
+      return;
+    }
+    
+    const filteredStaff = allStaff.filter(staff => 
+      staff.department && staff.department._id === departmentId
+    );
+    setAvailableStaff(filteredStaff);
   };
 
   const fetchAvailableStaff = async () => {
@@ -104,8 +127,16 @@ export default function ScheduleAssignmentModal({
       [name]: value
     }));
     
-    if (name === 'shiftDate' || name === 'startTime' || name === 'endTime' || name === 'departmentId') {
-      // Reset staff selection when time or department changes
+    if (name === 'departmentId') {
+      // Filter staff by selected department
+      filterStaffByDepartment(value);
+      // Reset staff selection when department changes
+      setFormData(prev => ({
+        ...prev,
+        staffId: ''
+      }));
+    } else if (name === 'shiftDate' || name === 'startTime' || name === 'endTime') {
+      // Reset staff selection when time changes
       if (name !== 'staffId') {
         setFormData(prev => ({
           ...prev,
@@ -201,8 +232,16 @@ export default function ScheduleAssignmentModal({
                 </option>
               ))}
             </select>
-            {formData.shiftDate && formData.startTime && formData.endTime && availableStaff.length === 0 && (
-              <p className="text-sm text-gray-500 mt-1">No available staff for this time slot</p>
+            {availableStaff.length === 0 && allStaff.length > 0 && (
+              <p className="text-sm text-gray-500 mt-1">
+                {formData.departmentId 
+                  ? 'No staff members found in the selected department' 
+                  : 'Please select a department first'
+                }
+              </p>
+            )}
+            {formData.shiftDate && formData.startTime && formData.endTime && availableStaff.length === 0 && allStaff.length > 0 && formData.departmentId && (
+              <p className="text-sm text-gray-500 mt-1">No available staff for this time slot in the selected department</p>
             )}
           </div>
 
@@ -292,7 +331,7 @@ export default function ScheduleAssignmentModal({
             <button
               type="submit"
               disabled={loading || dataLoading}
-              className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50"
+              className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:opacity-50"
             >
               {loading ? 'Creating...' : 'Create Schedule'}
             </button>
